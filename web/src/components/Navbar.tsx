@@ -1,0 +1,46 @@
+import { Link, useLocation } from "react-router-dom";
+
+const links = [
+  { href: "/", label: "Dashboard" },
+  { href: "/books", label: "Books" },
+  { href: "/members", label: "Members" },
+  { href: "/borrowings", label: "Borrowings" },
+  { href: "/fines", label: "Fines" },
+];
+
+export function Navbar() {
+  const location = useLocation();
+
+  return (
+    <nav className="bg-indigo-700 text-white shadow-lg">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          <Link to="/" className="text-xl font-bold tracking-tight">
+            📚 Neighborhood Library
+          </Link>
+          <div className="flex space-x-1">
+            {links.map((link) => {
+              const active =
+                link.href === "/"
+                  ? location.pathname === "/"
+                  : location.pathname.startsWith(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                    active
+                      ? "bg-indigo-900 text-white"
+                      : "text-indigo-100 hover:bg-indigo-600"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}
