@@ -1,6 +1,7 @@
 """Book ORM model."""
 
 from sqlalchemy import Column, String, Integer, Boolean, CheckConstraint
+from sqlalchemy.orm import relationship
 from app.models.base import Base, TimestampMixin, generate_uuid
 
 
@@ -21,3 +22,7 @@ class Book(Base, TimestampMixin):
         CheckConstraint("total_copies >= 1", name="ck_total_copies_min"),
         CheckConstraint("available_copies >= 0", name="ck_available_copies_min"),
     )
+
+    # One book can have many borrowing records over its lifetime.
+    # back_populates must match the attribute name on Borrowing.
+    borrowings = relationship("Borrowing", back_populates="book", lazy="select")

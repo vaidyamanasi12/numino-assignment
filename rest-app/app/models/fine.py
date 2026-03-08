@@ -2,6 +2,7 @@
 
 import enum
 from sqlalchemy import Column, String, Float, Boolean, DateTime, Enum, ForeignKey, CheckConstraint
+from sqlalchemy.orm import relationship
 from app.models.base import Base, TimestampMixin, generate_uuid
 
 
@@ -24,3 +25,6 @@ class Fine(Base, TimestampMixin):
     __table_args__ = (
         CheckConstraint("amount > 0", name="ck_fine_amount_positive"),
     )
+
+    # Navigate to the parent Borrowing without additional queries.
+    borrowing = relationship("Borrowing", back_populates="fines", lazy="select")

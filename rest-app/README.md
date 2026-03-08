@@ -121,6 +121,8 @@ DATABASE_URL=postgresql://postgres:your_password@localhost:5432/library_rest
 API_KEY=numino-secret-key-2026
 DEFAULT_LOAN_DAYS=14
 DAILY_FINE_RATE=0.50
+CORS_ORIGINS=http://localhost:3001
+LOG_LEVEL=INFO
 ```
 
 ### 3. Start the server
@@ -217,9 +219,10 @@ rest-app/
 ├── .env.example              # Environment variable template
 ├── app/
 │   ├── main.py               # FastAPI app factory + startup
-│   ├── config.py             # Settings from env vars
+│   ├── config.py             # Settings from env vars (pydantic-settings)
 │   ├── database.py           # SQLAlchemy engine & session
-│   ├── dependencies.py       # Auth dependency (API key)
+│   ├── logging_config.py     # Structured logging setup
+│   ├── dependencies.py       # Auth + service factory dependencies
 │   ├── models/               # SQLAlchemy ORM models
 │   │   ├── base.py           # DeclarativeBase + timestamp mixin
 │   │   ├── book.py
@@ -263,9 +266,17 @@ rest-app/
 | Decision | Rationale |
 |----------|-----------|
 | **FastAPI** | Auto-generated Swagger UI, Pydantic validation for free, async-ready |
-| **Pydantic v2** | Declarative validation — no manual checks for email format, ISBN length, etc. |
+| **Pydantic v2** | Declarative validation — `EmailStr`, ISBN regex, year-range, whitespace-strip field validators |
 | **Layered architecture** | Routers → Services → Repositories → Models (clean separation) |
+| **Service injection** | `Depends(get_*_service)` factories in `dependencies.py` — routers never instantiate services directly |
+| **ORM relationships** | SQLAlchemy `relationship()` wired across all models so borrowing responses include book/member names |
+| **Structured logging** | `logging_config.py` configures a uniform `timestamp | level | name | message` format across all services |
+| **Layered error handling** | `LibraryException` → 4xx; `RequestValidationError` → 422; catch-all `Exception` → 500 (no internals leaked) |
 | **SQLite default** | Zero-setup for testing; swap to PostgreSQL via `DATABASE_URL` env var |
-| **API key auth** | Simple shared key in `X-API-Key` header, checked via FastAPI dependency |
+| **API key auth** | Required `API_KEY` env var (no default); checked via FastAPI dependency on every route |
+| **CORS** | `CORS_ORIGINS` env var (comma-separated); defaults cover both common Vite ports (3001, 5173) |
 | **Soft deletes** | Books/members are deactivated, not removed — preserves data integrity |
 | **UUIDs** | Avoids exposing sequential IDs |
+
+---
+

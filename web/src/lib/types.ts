@@ -75,6 +75,10 @@ export interface Borrowing {
   status: BorrowingStatus;
   created_at: string;
   updated_at: string;
+  // Resolved by the backend via ORM relationships — avoids client-side ID→name lookups.
+  // May be null/undefined on older API responses.
+  book_title?: string | null;
+  member_name?: string | null;
 }
 
 export interface BorrowBookInput {
@@ -87,6 +91,7 @@ export type FineReason = "OVERDUE" | "DAMAGE" | "LOST";
 
 export interface Fine {
   id: string;
+  member_id: string;
   borrowing_id: string;
   amount: number;
   reason: FineReason;
@@ -94,6 +99,8 @@ export interface Fine {
   paid_at: string | null;
   created_at: string;
   updated_at: string;
+   member_name?: string | null;
+  book_title?: string | null;
 }
 
 export interface CreateFineInput {
