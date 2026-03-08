@@ -18,7 +18,7 @@ class BookRepository(GenericRepository[Book]):
     def list_books(
         self,
         skip: int = 0,
-        limit: int = 20,
+        limit: int = 3,
         search: Optional[str] = None,
         genre: Optional[str] = None,
         available: Optional[bool] = None,

@@ -1,11 +1,14 @@
 import { Link, useLocation } from "react-router-dom";
+import { PATHS } from "@/lib/paths";
 
+// Navigation links defined using the centralised PATHS constants so that
+// changing a route path only requires editing lib/paths.ts.
 const links = [
-  { href: "/", label: "Dashboard" },
-  { href: "/books", label: "Books" },
-  { href: "/members", label: "Members" },
-  { href: "/borrowings", label: "Borrowings" },
-  { href: "/fines", label: "Fines" },
+  { href: PATHS.home, label: "Dashboard" },
+  { href: PATHS.books, label: "Books" },
+  { href: PATHS.members, label: "Members" },
+  { href: PATHS.borrowings, label: "Borrowings" },
+  { href: PATHS.fines, label: "Fines" },
 ];
 
 export function Navbar() {

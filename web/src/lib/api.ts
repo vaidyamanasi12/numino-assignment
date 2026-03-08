@@ -2,14 +2,16 @@
  *  Typed API client for the REST backend.                             *
  *  Base URL and API key are configured via .env (VITE_ prefix).      *
  * ------------------------------------------------------------------ */
+import { appConfig } from "../config/appConfig";
+
 
 const BASE_URL: string =
   (import.meta.env.VITE_API_BASE_URL as string | undefined) ??
-  "http://localhost:8000";
+  appConfig.BASE_URL;
 
 const API_KEY: string =
   (import.meta.env.VITE_API_KEY as string | undefined) ??
-  "numino-secret-key-2026";
+  appConfig.API_KEY;
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(`${BASE_URL}${path}`, {

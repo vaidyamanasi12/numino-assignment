@@ -21,7 +21,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
     <dialog
       ref={dialogRef}
       onClose={onClose}
-      className="rounded-xl shadow-2xl p-0 backdrop:bg-black/40 max-w-lg w-full"
+      className="m-auto rounded-xl shadow-2xl p-0 backdrop:bg-black/40 max-w-lg w-full"
     >
       <div className="p-6">
         <div className="flex items-center justify-between mb-4">

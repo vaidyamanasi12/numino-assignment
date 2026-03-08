@@ -66,13 +66,13 @@ Copy `.env.example` to `.env` and adjust if needed:
 
 ## Features
 
-| Page        | Functionality                                              |
-|-------------|------------------------------------------------------------|
-| Dashboard   | Overview cards linking to each section                     |
-| Books       | List, search, create, edit, delete books                   |
-| Members     | List, search, create, edit, delete members                 |
-| Borrowings  | List all loans, borrow a book, return a book               |
-| Fines       | List fines, create a fine, mark fine as paid               |
+| Page        | Functionality                                                        |
+|-------------|----------------------------------------------------------------------|
+| Dashboard   | Overview cards linking to each section                               |
+| Books       | List (paginated), search, create, edit, delete books                 |
+| Members     | List (paginated), search, create, edit, delete members               |
+| Borrowings  | List (paginated) all loans, borrow a book, return a book             |
+| Fines       | List (paginated) fines, create a fine, mark fine as paid             |
 
 ## Scripts
 
@@ -81,3 +81,33 @@ Copy `.env.example` to `.env` and adjust if needed:
 | `npm run dev`   | Start dev server on port 3001    |
 | `npm run build` | Type-check + production build    |
 | `npm run preview` | Preview production build       |
+
+---
+
+## Project Structure
+
+```
+web/src/
+├── App.tsx                    # Root router (imports AppRoutes)
+├── main.tsx                   # Entry point (wrapped in ErrorBoundary)
+├── routes.tsx                 # Centralised <Route> definitions
+├── lib/
+│   ├── api.ts                 # Thin fetch wrapper (GET/POST/PUT/DELETE)
+│   ├── apiRoutes.ts           # All API endpoint path helpers (F3)
+│   ├── paths.ts               # Client route path constants (F4)
+│   └── types.ts               # TypeScript interfaces
+├── components/
+│   ├── ErrorBoundary.tsx      # Class-based global error boundary (F5)
+│   ├── Modal.tsx              # Reusable modal dialog
+│   ├── Navbar.tsx             # Top navigation bar
+│   ├── PageShell.tsx          # Shared heading / loading / empty-state layout (F6)
+│   ├── Pagination.tsx         # Prev/Next pagination bar (F7)
+│   └── Toast.tsx              # Toast notification system
+└── pages/
+    ├── HomePage.tsx
+    ├── BooksPage.tsx
+    ├── MembersPage.tsx
+    ├── BorrowingsPage.tsx
+    └── FinesPage.tsx
+```
+

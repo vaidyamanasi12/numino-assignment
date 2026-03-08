@@ -68,17 +68,53 @@ export default function HomePage() {
 
       <div className="mt-12 p-6 bg-white rounded-xl border border-gray-200">
         <h2 className="text-lg font-semibold text-gray-900 mb-3">
-          Architecture — Direct REST
+          Architecture — React + FastAPI
         </h2>
         <pre className="text-sm text-gray-700 bg-gray-50 p-4 rounded-lg overflow-x-auto font-mono leading-relaxed">
-{`┌──────────────┐      JSON / HTTP       ┌──────────────────┐
-│  React UI    │  ──────────────────▶   │  Python FastAPI  │
-│  (Vite SPA)  │  ◀──────────────────   │  Server (:8000)  │
-└──────────────┘                        └──────────────────┘
-  port 3001                               ├─ Routers
-  react-router-dom                        ├─ Services
-  fetch + X-API-Key                       ├─ Repositories
-                                          └─ SQLite / SQLAlchemy`}
+      {`
+      ┌─────────────────────┐        HTTP / JSON         ┌────────────────────────────┐
+      │      React UI       │  ───────────────────────▶ │        FastAPI API         │
+      │     (Vite SPA)      │  ◀─────────────────────── │        Server (:8000)      │
+      └─────────────────────┘                            └────────────────────────────┘
+          port 3001 / 5173                                     │
+          react-router-dom                                     │
+          custom hooks + fetch                                 │
+                                                               ▼
+                                                    ┌─────────────────────────┐
+                                                    │        Routers          │
+                                                    │  (API endpoints)        │
+                                                    │  /members               │
+                                                    │  /books                 │
+                                                    │  /borrowings            │
+                                                    │  /fines                 │
+                                                    └─────────────┬───────────┘
+                                                                  │
+                                                                  ▼
+                                                    ┌─────────────────────────┐
+                                                    │        Services         │
+                                                    │  Business logic         │
+                                                    │  validation rules       │
+                                                    │  fine calculations      │
+                                                    └─────────────┬───────────┘
+                                                                  │
+                                                                  ▼
+                                                    ┌─────────────────────────┐
+                                                    │      Repositories       │
+                                                    │  Database queries       │
+                                                    │  SQLAlchemy ORM         │
+                                                    └─────────────┬───────────┘
+                                                                  │
+                                                                  ▼
+                                                    ┌─────────────────────────┐
+                                                    │       Database          │
+                                                    │        SQLite           │
+                                                    │      SQLAlchemy ORM     │
+                                                    └─────────────────────────┘
+
+        Additional Layers
+        ├─ Pydantic Schemas (request/response validation)
+        ├─ Dependency Injection (get_db, services)
+        └─ Pagination + Filtering`}
         </pre>
       </div>
     </div>

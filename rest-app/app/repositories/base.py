@@ -18,7 +18,7 @@ class GenericRepository(Generic[T]):
     def get_by_id(self, entity_id: str) -> Optional[T]:
         return self.db.query(self.model).filter(self.model.id == entity_id).first()
 
-    def get_all(self, skip: int = 0, limit: int = 20) -> List[T]:
+    def get_all(self, skip: int = 0, limit: int = 3) -> List[T]:
         return self.db.query(self.model).offset(skip).limit(limit).all()
 
     def count(self) -> int:
